@@ -1,0 +1,178 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(circle at top left, #303960, #131b3e);
+    color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    color: #ffcc00; 
+    font-weight: 900;
+    font-size: 2em;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
+}
+
+
+#betting-area {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#betting-area h2 {
+    margin-top: 0;
+    color: #00bcd4;
+}
+
+.bet-buttons button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.bet-buttons button:hover {
+    background-color: #1976D2;
+    transform: translateY(-2px);
+}
+
+.selected-bet {
+    background-color: #ffcc00 !important; 
+    color: #333 !important;
+    border: 3px solid #ff9800 !important;
+}
+
+#scorecard {
+   
+    text-align: center;
+    margin-top: 40px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    width: 300px;
+}
+
+#scorecard h3 {
+    margin: 0 0 10px 0;
+    color: #4CAF50;
+}
+
+#accuracy {
+    font-weight: bold;
+    color: #ffeb3b;
+}
+
+#coin-toss {
+    perspective: 1200px; 
+    margin-bottom: 40px;
+}
+
+.coin {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: #ffcc00; 
+    
+    box-shadow: 
+        0 0 20px rgba(255, 204, 0, 0.5), 
+        0 10px 20px rgba(0, 0, 0, 0.5);
+
+    transform-style: preserve-3d; 
+    transition: transform 0.5s ease-out; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.coin h1 {
+    font-size: 2.5em;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    margin: 0;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    backface-visibility: hidden;
+    color: #333; 
+    text-shadow: none;
+    font-weight: 700;
+}
+
+.front-face {
+    transform: rotateY(0deg);
+}
+.back-face {
+    transform: rotateY(180deg);
+}
+
+
+
+#reset-button{
+    position: relative;
+    left: 70px;
+    padding: 5px 10px;
+    margin: 0 10px;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: #df1f06;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+
+@keyframes coin-spin-heads {
+    0% { transform: translateZ(0) rotateY(0deg) rotateX(0deg); }
+    60% { transform: translateZ(150px) rotateY(1800deg) rotateX(0deg); } 
+    100% { transform: translateZ(0) rotateY(2700deg) rotateX(0deg); } 
+}
+
+@keyframes coin-spin-tails {
+    0% { transform: translateZ(0) rotateY(0deg) rotateX(0deg); }
+    60% { transform: translateZ(150px) rotateY(1800deg) rotateX(0deg); }
+    100% { transform: translateZ(0) rotateY(2880deg) rotateX(0deg); }
+}
+
+.final-heads {
+    animation: coin-spin-heads 2s ease-out forwards; 
+    pointer-events: none; 
+}
+
+.final-tails {
+    animation: coin-spin-tails 2s ease-out forwards;
+    pointer-events: none;
+}
+
+
+@media (max-width: 640px){
+  
+    
+    body{
+          position: relative;
+          top:-50px;
+    }
+
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Coin Toss</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <h1>Toss-A-Coin 💰</h1>
+
+    <div id="betting-area">
+        <h2>Place Your Bet!</h2>
+        <div class="bet-buttons">
+            <button id="bet-heads" onclick="setPrediction('Heads')">Heads</button>
+            <button id="bet-tails" onclick="setPrediction('Tails')">Tails</button>
+        </div>
+        <p id="current-prediction">Your current prediction: None</p>
+    </div>
+
+    <div id="coin-toss">
+        <div class="coin" onclick="tossCoin()">
+            <h1 class="head front-face">HEADS</h1>
+            <h1 class="tail back-face">TAILS</h1>
+        </div>
+    </div>
+
+    <div class="message-area">
+        <p id="result-message">Select your prediction and click the coin!</p>
+        <button id="reset-button" onclick="resetCoin()" style="display:none;">Toss Again</button>
+    </div>
+
+    <div id="scorecard">
+        <h3>Score:</h3>
+        <p>Wins: <span id="win-count">0</span> | Losses: <span id="loss-count">0</span></p>
+        <p>Accuracy: <span id="accuracy">0%</span></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
