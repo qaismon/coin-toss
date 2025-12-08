@@ -5,6 +5,7 @@ let lossCount = 0;
 let coin = document.querySelector(".coin");
 let resultMessage = document.getElementById("result-message");
 let resetButton = document.getElementById("reset-button");
+let tossSound = document.getElementById("toss-sound");
 
 function setPrediction(side) {
     currentPrediction = side;
@@ -23,6 +24,9 @@ function tossCoin() {
         return; 
     }
 
+    tossSound.currentTime = 0; 
+    tossSound.play();
+
     coin.classList.remove('final-heads', 'final-tails');
     coin.style.pointerEvents = 'none';
     resultMessage.textContent = 'Flipping...';
@@ -39,7 +43,7 @@ function tossCoin() {
             coin.classList.add('final-heads'); 
         }
         
-        setTimeout(showResult, 2000, tossResult); 
+        setTimeout(showResult, 1500, tossResult); 
     }, 100); 
 }
 

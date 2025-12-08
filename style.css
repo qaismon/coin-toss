@@ -83,9 +83,11 @@ h1 {
 
 .coin {
     position: relative;
-    width: 250px;
-    height: 250px;
+    width: 220px;
+    height: 220px;
     border-radius: 50%;
+    margin-top: 2px;
+    margin-bottom: 2px;
     cursor: pointer;
     background: #ffcc00; 
     
@@ -143,6 +145,11 @@ h1 {
     transition: background-color 0.3s, transform 0.1s;
 }
 
+.message-area{
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
 
 @keyframes coin-spin-heads {
     0% { transform: translateZ(0) rotateY(0deg) rotateX(0deg); }
@@ -157,7 +164,7 @@ h1 {
 }
 
 .final-heads {
-    animation: coin-spin-heads 2s ease-out forwards; 
+    animation: coin-spin-heads 1.5s ease-out forwards; 
     pointer-events: none; 
 }
 
@@ -172,7 +179,7 @@ h1 {
     
     body{
           position: relative;
-          top:-50px;
+          top:-0px;
     }
 
 }
